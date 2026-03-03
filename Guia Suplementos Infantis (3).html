@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Suplementos Infantis - Farmácia da Liga</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #20b2aa;
+            --color-primary-dark: #1a8f89;
+            --color-bg: #f8f9fa;
+            --color-surface: #ffffff;
+            --color-text: #2c3e50;
+            --color-text-light: #6c757d;
+            --color-border: #dee2e6;
+            --color-accent-1: #e3f2fd;
+            --color-accent-2: #fff3e0;
+            --color-accent-3: #f3e5f5;
+            --color-accent-4: #e8f5e9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--color-primary);
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--color-text-light);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: var(--color-surface);
+            border: 2px solid var(--color-border);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            color: var(--color-text);
+        }
+
+        .tab-btn:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        .tab-btn.active {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 50px;
+        }
+
+        .info-card {
+            background: var(--color-surface);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .info-card.imunidade { border-left: 4px solid #2196f3; }
+        .info-card.energia { border-left: 4px solid #ff9800; }
+        .info-card.sono { border-left: 4px solid #9c27b0; }
+        .info-card.escola { border-left: 4px solid #4caf50; }
+        .info-card.multivit { border-left: 4px solid #00bcd4; }
+
+        .card-header {
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: 8px;
+        }
+
+        .card-subtitle {
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+            font-style: italic;
+        }
+
+        .card-section {
+            margin-bottom: 16px;
+        }
+
+        .card-section h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card-section li {
+            padding: 4px 0 4px 20px;
+            position: relative;
+            font-size: 0.95rem;
+            color: var(--color-text);
+        }
+
+        .card-section li:before {
+            content: "•";
+            position: absolute;
+            left: 8px;
+            color: var(--color-primary);
+            font-weight: bold;
+        }
+
+        .product-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .product-list li {
+            padding: 6px 0;
+            position: relative;
+        }
+
+        .product-list li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--color-primary);
+            font-weight: bold;
+        }
+
+        .product-list li {
+            padding-left: 20px;
+        }
+
+        .product-list a {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .product-list a:hover {
+            color: var(--color-primary-dark);
+            text-decoration: underline;
+        }
+
+        .card-footer {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--color-border);
+            font-size: 0.85rem;
+            color: var(--color-text-light);
+        }
+
+        /* Table Section */
+        .table-section {
+            background: var(--color-surface);
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .table-header {
+            margin-bottom: 24px;
+        }
+
+        .table-header h2 {
+            font-size: 1.8rem;
+            color: var(--color-primary);
+            margin-bottom: 12px;
+        }
+
+        .table-header p {
+            color: var(--color-text-light);
+            font-size: 1rem;
+        }
+
+        .filters {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--color-text);
+            font-size: 0.95rem;
+        }
+
+        .filter-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid var(--color-border);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s ease;
+        }
+
+        .filter-group select:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        thead {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        th {
+            padding: 14px 12px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid var(--color-border);
+            transition: background-color 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        tbody tr.hidden {
+            display: none;
+        }
+
+        td {
+            padding: 14px 12px;
+            color: var(--color-text);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            background: var(--color-accent-1);
+            color: #1976d2;
+        }
+
+        .badge.energia { background: var(--color-accent-2); color: #e65100; }
+        .badge.sono { background: var(--color-accent-3); color: #6a1b9a; }
+        .badge.escola { background: var(--color-accent-4); color: #2e7d32; }
+
+        .note {
+            font-size: 0.85rem;
+            color: var(--color-text-light);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                flex-direction: column;
+            }
+
+            .filter-group {
+                min-width: 100%;
+            }
+
+            th, td {
+                padding: 10px 8px;
+                font-size: 0.85rem;
+            }
+
+            .table-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Guia de Suplementos Infantis</h1>
+        <p class="subtitle">Farmácia da Liga - Orientação por idade e necessidade</p>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('cards')">Blocos Informativos</button>
+            <button class="tab-btn" onclick="showTab('table')">Tabela Interativa</button>
+        </div>
+
+        <!-- Cards Section -->
+        <div id="cards" class="tab-content active">
+            <div class="cards-grid">
+                <!-- Card 1: Imunidade 3-6 anos -->
+                <div class="info-card imunidade">
+                    <div class="card-header">
+                        <h3 class="card-title">Imunidade dos 3 aos 6 anos</h3>
+                        <p class="card-subtitle">Quando o pré-escolar parece um "infectário"</p>
+                    </div>
+                    
+                    <div class="card-section">
+                        <h4>Quando pensar em apoio</h4>
+                        <ul>
+                            <li>Constipações frequentes</li>
+                            <li>Recuperações demoradas</li>
+                            <li>Entrada/épocas fortes de creche</li>
+                        </ul>
+                    </div>
+
+                    <div class="card-section">
+                        <h4>O que pode ajudar</h4>
+                        <ul>
+                            <li>Vitamina C, vitamina D</li>
+                            <li>Zinco</li>
+                            <li>Probióticos específicos</li>
+                        </ul>
+                    </div>
+
+                    <div class="card-section">
+                        <h4>Sugestões Farmácia da Liga</h4>
+                        <ul class="product-list">
+                            <li><a href="https://www.farmaciadaliga.pt/nancare-kids-inmunidad-gomas-x30" target="_blank">Nancare Kids Inmunidad Gomas</a></li>
+                            <li><a href="https://www.farmaciadaliga.pt/osmobiotic-immuno-crianca-po-saq-x30.html" target="_blank">Osmobiotic Immuno Criança</a></li>
+                            <li><a href="https://www.farmaciadaliga.pt/imunoglukan-p4h-solucao-oral-250-ml.html" target="_blank">Imunoglukan P4H Solução Oral</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="card-footer">
+                        <strong>Formatos disponíveis:</strong> gomas, saquetas com probióticos, soluções orais
+                    </div>
+                </div>
+
+                <!-- Card 2: Energia e Apetite 3-6 anos -->
+                <div class="info-card energia">
+                    <div class="card-header">
+                        <h3 class="card-title">Energia e apetite dos 3 aos 6 anos</h3>
+                        <p class="card-subtitle">Quando parece que "as pilhas" não chegam ao fim do dia</p>
+                    </div>
+                    
+                    <div class="card-section">
+                        <h4>Sinais que preocupam</h4>
+                        <ul>
+                            <li>Cansaço fácil</li>
+                            <li>Recuperação lenta após doenças</li>
+                            <li>Apetite em baixo prolongado</li>
+                        </ul>
+                    </div>
+
+                    <div class="card-section">
+                        <h4>Possíveis apoios</h4>
+                        <ul>
+                            <li>Multivitamínicos em xarope</li>
+                            <li>Fórmulas com ómega 3</li>
+                            <li>Geleia real + vitaminas</li>
+                        </ul>
+                    </div>
+
+                    <div class="card-section">
+                        <h4>Sugestões Farmácia da Liga</h4>
+                        <ul class="product-list">
+                            <li><a href="https://www.farmaciadaliga.pt/ceregumil-infantil-solucao-xarope-250-ml.html" target="_blank">Ceregumil Infantil Xarope</a></li>
+                            <li><a href="https://www.farmaciadaliga.pt/absorvit-inf-ol-fig-bacalh-vit-emul-150ml.html" target="_blank">Absorvit Infantil Óleo Fígado Bacalhau</a></li>
+                            <li><a href="https://www.farmaciadaliga.pt/advancis-multivit-kids-gummies-60-gomas.html" target="_blank">Advancis Multivit Kids Gummies</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="card-footer">
+                        <strong>Lembrar:</strong> avaliar sempre causas com o pediatra; usar por tempo definido
+                    </div>
+                </div>
+
+                <!-- Card 3: Sono e Descanso -->
+                <div class="info-card sono">
+                    <div class="card-header">
+                        <h3 class="card-title">Sono e descanso (+3 anos)</h3>
+                        <p class="card-subtitle">Sem sono, não há imunidade que resista</p>
+                    </div>
+                    
+                    <div class="card-section">
+                        <h4>Quando levantar a antena</h4>
+                        <ul>
+                            <li>Dificuldade em adormecer</li>
+                            <li>Despertares frequentes</li>
+                            <li>Cansaço e irritabilidade de dia</li>
+                        </ul>
+                    </div>
+
+                    <div class="card-section">
+                        <h4>Primeiros passos</h4>
+                        <ul>
+                            <li>Rotina calma antes de dormir</li>
+                            <li>Ecrãs afastados</li>
+                            <li>Horário regular</li>
+                        </ul>
+                    </div>
+
+                    <div class="card-section">
+                        <h4>Sugestões Farmácia da Liga</h4>
+                        <ul class="product-list">
+                            <li><a href="https://www.farmaciadaliga.pt/advancis-passival-infantil-xarope-150-ml.html" target="_blank">Advancis Passival Infantil Xarope</a></li>
+                            <li><a href="https://www.farmaciadaliga.pt/arkosono-kids-bio-12-meses-100-ml.html" target="_blank">Arkosono Kids Bio +12 meses</a></li>
+                            <li><a href="https://www.farmaciadaliga.pt/melamil-solucao-oral-gotas-30-ml.html" target="_blank">Melamil Solução Oral Gotas</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="card-footer">
+                        <strong>Suplementos:</strong> produtos à base de plantas como complemento às rotinas
+                    </div>
+                </div>
+
+                <!-- Card 4: Escola, concentração e memória -->
+                <div class="info-card escola">
+                    <div class="card-header">
+                        <h3 class="card-title">Escola, concentração e memória (7-12 anos)</h3>
+                        <p class="card-subtitle">Quando o cérebro também precisa de um empurrãozinho</p>
+                    </div>
+                    
+                    <div class="card-section">
+                        <h4>Situações comuns</h4>
+                        <ul>
+                            <li>Cansaço mental</li>
+                            <li>Dificuldade em manter atenção</li>
+                            <li>Testes e fases mais exigentes</li>
+                        </ul>
+                    </div>
+
+                    <div class="card-section">
+                        <h4>O que pode ajudar</h4>
+                        <ul>
+                            <li>Multivitamínicos para idade escolar</li>
+                            <li>Fórmulas com ferro e vitaminas B</li>
+                            <li>Ómega 3 para função cognitiva</li>
+                        </ul>
+                    </div>
+
+                    <div class="card-section">
+                        <h4>Sugestões Farmácia da Liga</h4>
+                        <ul class="product-list">
+                            <li><a href="https://www.farmaciadaliga.pt/minami-morepa-kids-vit-d-caps-x60.html" target="_blank">Minami Morepa Kids Vitamina D</a></li>
+                            <li><a href="https://www.farmaciadaliga.pt/tonosol-omega-crescimento-30-gomas.html" target="_blank">Tonosol Omega Crescimento 30 gomas</a></li>
+                            <li><a href="https://www.farmaciadaliga.pt/advancis-omega-mousse-emul-manga-100ml.html" target="_blank">Advancis Omega Mousse Emulsão Manga</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="card-footer">
+                        <strong>Nunca esquecer:</strong> sono suficiente, organização de estudo, falar com pediatra
+                    </div>
+                </div>
+
+                <!-- Card 5: Multivitamínicos do dia a dia -->
+                <div class="info-card multivit">
+                    <div class="card-header">
+                        <h3 class="card-title">Multivitamínicos no dia a dia (3-12 anos)</h3>
+                        <p class="card-subtitle">Um apoio, não uma solução mágica</p>
+                    </div>
+                    
+                    <div class="card-section">
+                        <h4>Quando fazem sentido</h4>
+                        <ul>
+                            <li>Alimentação muito seletiva</li>
+                            <li>Fases de maior desgaste</li>
+                            <li>Rotinas exigentes</li>
+                        </ul>
+                    </div>
+
+                    <div class="card-section">
+                        <h4>O que procurar no rótulo</h4>
+                        <ul>
+                            <li>Idade recomendada</li>
+                            <li>Dose diária</li>
+                            <li>Outros suplementos em paralelo</li>
+                        </ul>
+                    </div>
+
+                    <div class="card-section">
+                        <h4>Sugestões Farmácia da Liga</h4>
+                        <ul class="product-list">
+                            <li><a href="https://www.farmaciadaliga.pt/nancare-kids-multivitaminas-gomas-x30" target="_blank">Nancare Kids Multivitaminas Gomas</a></li>
+                            <li><a href="https://www.farmaciadaliga.pt/centrum-junior-comp-mast-x60-x-60-comp-mast.html" target="_blank">Centrum Junior Comp Mastigável</a></li>
+                            <li><a href="https://www.farmaciadaliga.pt/advancis-multivit-kids-gummies-60-gomas.html" target="_blank">Advancis Multivit Kids Gummies</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="card-footer">
+                        <strong>Mensagem-chave:</strong> suplementos são complemento; alimentação, sono e movimento são a base
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Section -->
+        <div id="table" class="tab-content">
+            <div class="table-section">
+                <div class="table-header">
+                    <h2>Tabela Interativa de Consulta</h2>
+                    <p>Use os filtros abaixo para encontrar produtos adequados por idade e necessidade</p>
+                </div>
+
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="filterAge">Filtrar por Idade</label>
+                        <select id="filterAge" onchange="filterTable()">
+                            <option value="todas">Todas as idades</option>
+                            <option value="0-3">0-3 anos</option>
+                            <option value="3-6">3-6 anos</option>
+                            <option value="7-12">7-12 anos</option>
+                            <option value="3-12">3-12 anos</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filterNeed">Filtrar por Necessidade</label>
+                        <select id="filterNeed" onchange="filterTable()">
+                            <option value="todas">Todas as necessidades</option>
+                            <option value="imunidade">Imunidade</option>
+                            <option value="energia">Energia e apetite</option>
+                            <option value="sono">Sono e descanso</option>
+                            <option value="concentracao">Concentração e memória</option>
+                            <option value="apoio-global">Apoio global</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table id="productsTable">
+                        <thead>
+                            <tr>
+                                <th>Idade</th>
+                                <th>Necessidade</th>
+                                <th>Tipo de Produto</th>
+                                <th>Exemplo de Uso</th>
+                                <th>Notas</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr data-age="0-3" data-need="apoio-global">
+                                <td><span class="badge">0-3 anos</span></td>
+                                <td>Desenvolvimento global</td>
+                                <td>Vitamina D, fórmulas específicas</td>
+                                <td>Suplementação sob indicação do pediatra</td>
+                                <td class="note">Sempre com orientação médica</td>
+                            </tr>
+                            <tr data-age="3-6" data-need="imunidade">
+                                <td><span class="badge">3-6 anos</span></td>
+                                <td>Imunidade</td>
+                                <td>Gomas / soluções / probióticos</td>
+                                <td>Apoio em creche, inverno</td>
+                                <td class="note">Ver idade no rótulo; evitar duplicar vitaminas</td>
+                            </tr>
+                            <tr data-age="3-6" data-need="energia">
+                                <td><span class="badge energia">3-6 anos</span></td>
+                                <td>Energia e apetite</td>
+                                <td>Xaropes com vitaminas, ómega 3</td>
+                                <td>Fases de recuperação ou desgaste</td>
+                                <td class="note">Tempo limitado; avaliar causas primeiro</td>
+                            </tr>
+                            <tr data-age="3-6" data-need="sono">
+                                <td><span class="badge sono">3-6 anos</span></td>
+                                <td>Sono e descanso</td>
+                                <td>Soluções à base de plantas</td>
+                                <td>Períodos de maior agitação</td>
+                                <td class="note">Não substituem boas rotinas de sono</td>
+                            </tr>
+                            <tr data-age="7-12" data-need="imunidade">
+                                <td><span class="badge">7-12 anos</span></td>
+                                <td>Imunidade</td>
+                                <td>Vitamina C, probióticos, geleia real</td>
+                                <td>Inverno, surtos na escola</td>
+                                <td class="note">Produtos adequados à idade</td>
+                            </tr>
+                            <tr data-age="7-12" data-need="energia">
+                                <td><span class="badge energia">7-12 anos</span></td>
+                                <td>Energia e vitalidade</td>
+                                <td>Multivitamínicos, fórmulas com ómega 3</td>
+                                <td>Testes, exigência escolar</td>
+                                <td class="note">Reavaliar regularmente</td>
+                            </tr>
+                            <tr data-age="7-12" data-need="concentracao">
+                                <td><span class="badge escola">7-12 anos</span></td>
+                                <td>Concentração e memória</td>
+                                <td>Ómega 3, vitaminas do complexo B</td>
+                                <td>Estudo intenso, dificuldades de foco</td>
+                                <td class="note">Olhar para sono e stress primeiro</td>
+                            </tr>
+                            <tr data-age="3-12" data-need="apoio-global">
+                                <td><span class="badge">3-12 anos</span></td>
+                                <td>Apoio global "do dia a dia"</td>
+                                <td>Multivitamínicos ajustados à idade</td>
+                                <td>Alimentação seletiva, rotina exigente</td>
+                                <td class="note">Não descurar alimentação, sono e movimento</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching
+        function showTab(tabName) {
+            const contents = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.tab-btn');
+            
+            contents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Table filtering
+        function filterTable() {
+            const ageFilter = document.getElementById('filterAge').value;
+            const needFilter = document.getElementById('filterNeed').value;
+            const rows = document.querySelectorAll('#productsTable tbody tr');
+
+            rows.forEach(row => {
+                const rowAge = row.getAttribute('data-age');
+                const rowNeed = row.getAttribute('data-need');
+                
+                let showAge = (ageFilter === 'todas') || (rowAge === ageFilter);
+                let showNeed = (needFilter === 'todas') || (rowNeed === needFilter);
+                
+                if (showAge && showNeed) {
+                    row.classList.remove('hidden');
+                } else {
+                    row.classList.add('hidden');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
